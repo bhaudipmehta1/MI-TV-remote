@@ -816,10 +816,19 @@ class RemoteController extends ChangeNotifier {
 
     if (isWifiConnected && _mode != TransportMode.bluetooth) {
       try {
-        await Future<void>.sync(() => _wifiRemote!.setText(text));
-        _status = 'Sent text via Wi-Fi';
-        notifyListeners();
-        return;
+        final textField = _wifiRemote!.textField;
+        if (textField == null) {
+          if (_mode == TransportMode.wifi || !isBtConnected) {
+            _status = 'Focus a search or text box on the TV first.';
+            notifyListeners();
+            return;
+          }
+        } else {
+          await textField.setText(text);
+          _status = 'Sent text via Wi-Fi';
+          notifyListeners();
+          return;
+        }
       } catch (e) {
         if (_mode == TransportMode.wifi || !isBtConnected) {
           _status = 'Focus a search/text box on the TV first ($e)';
