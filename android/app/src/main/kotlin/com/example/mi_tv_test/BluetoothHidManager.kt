@@ -71,7 +71,7 @@ class BluetoothHidManager(
                         BluetoothDevice.BOND_NONE -> {
                             if (device?.address == pairingAddress) {
                                 pairingAddress = null
-                                emitState("PAIRING_FAILED", device.name)
+                                emitState("PAIRING_FAILED", device?.name)
                             }
                         }
                         BluetoothDevice.BOND_BONDING -> {
