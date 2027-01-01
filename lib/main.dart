@@ -878,7 +878,7 @@ class _RemoteHomeState extends State<RemoteHome> {
           selectedIndex: _tab,
           onDestinationSelected: (value) => setState(() => _tab = value),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.remote), label: 'Remote'),
+            NavigationDestination(icon: Icon(Icons.tv), label: 'Remote'),
             NavigationDestination(icon: Icon(Icons.keyboard), label: 'Control'),
           ],
         ),
