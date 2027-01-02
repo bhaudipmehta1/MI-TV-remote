@@ -402,6 +402,7 @@ class RemoteController extends ChangeNotifier {
           ip,
           identity: _clientIdentity!,
           fingerprint: saved.fingerprint,
+          features: {...TvFeature.defaults, TvFeature.ime, TvFeature.key},
         );
         _wifiRemote = remote;
         final updated = saved.copyWith(
@@ -442,6 +443,7 @@ class RemoteController extends ChangeNotifier {
             saved.ip,
             identity: _clientIdentity!,
             fingerprint: saved.fingerprint,
+            features: {...TvFeature.defaults, TvFeature.ime, TvFeature.key},
           );
           final updated = saved.copyWith(lastUsedMs: DateTime.now().millisecondsSinceEpoch);
           await _upsertSavedTv(updated);
@@ -543,6 +545,7 @@ class RemoteController extends ChangeNotifier {
         trimmedHost,
         identity: _clientIdentity!,
         fingerprint: saved.fingerprint,
+        features: {...TvFeature.defaults, TvFeature.ime, TvFeature.key},
       );
       _activeWifiTv = saved;
       _status = 'Paired & saved! Future connections need no code.';
@@ -740,10 +743,14 @@ class RemoteController extends ChangeNotifier {
 
     if (isWifiConnected && _mode != TransportMode.bluetooth) {
       try {
-        await Future<void>.sync(() => _wifiRemote!.setText(text));
-        _status = 'Sent text via Wi-Fi';
-        notifyListeners();
-        return;
+        final textField = _wifiRemote!.textField;
+        if (textField != null) {
+          await textField.setText(text);
+          _status = 'Sent text via Wi-Fi';
+          notifyListeners();
+          return;
+        }
+        throw StateError('No focused text field on the TV');
       } catch (e) {
         if (_mode == TransportMode.wifi || !isBtConnected) {
           _status = 'Focus a search/text box on the TV first ($e)';
