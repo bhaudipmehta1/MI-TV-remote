@@ -1,0 +1,16 @@
+name: mi_tv_test
+description: Dual-mode (Bluetooth HID + Wi-Fi v2) 4-screen remote control for Mi Pro TV (Android TV / PatchWall).
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  androidtv_direct: ^1.0.0
+  shared_preferences: ^2.3.3
+
+flutter:
+  uses-material-design: true
